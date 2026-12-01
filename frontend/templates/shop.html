@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Shop · JoeThuku{% endblock %}
+{% block content %}
+<section class="section shop-page">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Catalogue</p>
+      <h1>Shop</h1>
+      <p class="result-count">
+        {% if total %}
+        Showing {{ (page - 1) * page_size + 1 }}–{{ (page - 1) * page_size + products|length }} of {{ total }}
+        {% else %}
+        No items match
+        {% endif %}
+      </p>
+    </div>
+  </div>
+  <div class="shop-layout">
+    <form class="filters" method="get" action="/shop">
+      <h2>Filters</h2>
+      <label>Search
+        <input name="q" value="{{ filters.q }}" placeholder="Drill, Dyson, kettle…">
+      </label>
+      <label>Category
+        <select name="category">
+          <option value="">All</option>
+          {% for category in categories %}
+          <option value="{{ category.slug }}" {% if filters.category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Condition
+        <select name="condition">
+          <option value="">All</option>
+          {% for key, label in condition_labels.items() %}
+          <option value="{{ key }}" {% if filters.condition == key %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Brand
+        <select name="brand">
+          <option value="">All</option>
+          {% for brand in brand_options %}
+          <option value="{{ brand }}" {% if filters.brand == brand %}selected{% endif %}>{{ brand }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Location
+        <select name="availability">
+          <option value="">Kenya — anywhere we sell</option>
+          <option value="local" {% if filters.availability == "local" %}selected{% endif %}>In the shop</option>
+          <option value="on_order" {% if filters.availability == "on_order" %}selected{% endif %}>On order from the UK</option>
+        </select>
+      </label>
+      <div class="price-row">
+        <label>Min KES
+          <input name="min_price" inputmode="numeric" value="{{ filters.min_price }}" placeholder="0">
+        </label>
+        <label>Max KES
+          <input name="max_price" inputmode="numeric" value="{{ filters.max_price }}" placeholder="50000">
+        </label>
+      </div>
+      <label>Sort
+        <select name="sort">
+          <option value="newest" {% if filters.sort == "newest" %}selected{% endif %}>Newest</option>
+          <option value="price_asc" {% if filters.sort == "price_asc" %}selected{% endif %}>Price, low to high</option>
+          <option value="price_desc" {% if filters.sort == "price_desc" %}selected{% endif %}>Price, high to low</option>
+        </select>
+      </label>
+      <button class="button" type="submit">Apply filters</button>
+      <a class="text-link" href="/shop">Clear</a>
+    </form>
+    <div>
+      {% if products %}
+      <div class="product-grid">
+        {% for product in products %}
+          {% include "_card.html" %}
+        {% endfor %}
+      </div>
+      {% if page_count > 1 %}
+      <nav class="pager" aria-label="Catalogue pages">
+        {% if prev_href %}<a href="{{ prev_href }}">Previous</a>{% endif %}
+        {% for link in page_links %}
+        <a href="{{ link.href }}" {% if link.current %}class="is-current" aria-current="page"{% endif %}>{{ link.n }}</a>
+        {% endfor %}
+        {% if next_href %}<a href="{{ next_href }}">Next</a>{% endif %}
+      </nav>
+      {% endif %}
+      {% else %}
+      <div class="empty-panel">
+        <h2>Nothing matches</h2>
+        <p>Clear the filters or try another brand.</p>
+        <a class="button" href="/shop">Clear filters</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

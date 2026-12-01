@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Checkout · JoeThuku{% endblock %}
+{% block content %}
+<section class="section checkout-layout">
+  <form id="checkout-form">
+    <h1>Checkout</h1>
+    <p>One payment method: M-Pesa. Enter the Safaricom number you will pay from. We confirm that payment before the goods leave the shop. This page has no till number.</p>
+    <label>Full name
+      <input name="customer_name" required autocomplete="name">
+    </label>
+    <label>Phone
+      <input name="phone" required autocomplete="tel" placeholder="07…">
+    </label>
+    <label>M-Pesa number
+      <input name="mpesa_phone" autocomplete="tel" placeholder="Same as phone if blank">
+    </label>
+    <label>Email <span class="hint">optional</span>
+      <input name="email" type="email" autocomplete="email">
+    </label>
+    <fieldset>
+      <legend>How do you want it?</legend>
+      <label class="check"><input type="radio" name="fulfillment" value="collection" checked> Collect at Kamangu, next to Shell Texco</label>
+      <label class="check"><input type="radio" name="fulfillment" value="delivery"> Deliver</label>
+    </fieldset>
+    <label id="zone-field">Area
+      <select name="zone">
+        <option value="kamangu">Kamangu, Gikambura and Kikuyu</option>
+        <option value="kiambu">Rest of Kiambu</option>
+        <option value="nairobi">Nairobi</option>
+        <option value="other">Other parts of Kenya</option>
+      </select>
+    </label>
+    <label id="address-field">Address
+      <textarea name="address" rows="3" placeholder="Estate, road, landmark"></textarea>
+    </label>
+    <label>Note <span class="hint">optional</span>
+      <textarea name="notes" rows="2"></textarea>
+    </label>
+    <button class="button" type="submit">Place order</button>
+  </form>
+  <aside class="summary-panel">
+    <h2>Order</h2>
+    <div id="checkout-lines"></div>
+    <p>Subtotal <strong id="checkout-subtotal">KES 0</strong></p>
+    <p>Delivery <strong id="checkout-fee">KES 0</strong></p>
+    <p class="price">Total <strong id="checkout-total">KES 0</strong></p>
+  </aside>
+  <div id="order-done" class="done" hidden></div>
+</section>
+{% endblock %}

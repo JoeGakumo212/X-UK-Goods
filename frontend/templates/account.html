@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Sign in · JoeThuku{% endblock %}
+{% block content %}
+<section class="auth-screen">
+  <aside class="auth-photo" aria-hidden="true">
+    <div class="auth-photo-copy">
+      <p class="kicker">JoeThuku</p>
+      <h2>Quality ex-UK goods, <em>ready in Kenya.</em></h2>
+      <p>Tested pieces, available online and at Kamangu–Gikambura Road, next to Shell Texco.</p>
+    </div>
+  </aside>
+  <div class="auth-panel">
+    <div id="auth-forms">
+      <form id="login-form" class="auth-card">
+        <p class="eyebrow">Account</p>
+        <h1>Sign in</h1>
+        <p class="auth-note">See the orders on your account. You can still check out as a guest without signing in.</p>
+        <p id="login-error" class="auth-error" role="alert" hidden></p>
+        <label>Email or username
+          <input name="email" type="text" autocomplete="username" required placeholder="name@email.com">
+        </label>
+        <label>Password
+          <span class="password-field">
+            <input name="password" type="password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-password-toggle>Show</button>
+          </span>
+        </label>
+        <button class="button" type="submit">Sign in</button>
+        <p class="auth-switch">New to the shop? <button type="button" data-show-register>Create an account</button></p>
+        <a class="auth-back" href="/shop">Back to the shop</a>
+      </form>
+      <form id="register-form" class="auth-card" hidden>
+        <p class="eyebrow">Account</p>
+        <h1>Create an account</h1>
+        <p class="auth-note">An account keeps your orders in one place. Guest checkout still works if you would rather not register.</p>
+        <p id="register-error" class="auth-error" role="alert" hidden></p>
+        <label>Name <input name="full_name" autocomplete="name" required placeholder="Your full name"></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required placeholder="name@email.com"></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel" required placeholder="0791 279 635"></label>
+        <label>Password
+          <span class="password-field">
+            <input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+            <button class="password-toggle" type="button" data-password-toggle>Show</button>
+          </span>
+        </label>
+        <button class="button" type="submit">Create account</button>
+        <p class="auth-switch">Already shopping with us? <button type="button" data-show-login>Sign in</button></p>
+        <a class="auth-back" href="/shop">Back to the shop</a>
+      </form>
+    </div>
+    <div id="account-home" class="auth-card" hidden>
+      <p class="eyebrow">Account</p>
+      <h1 id="account-name">Account</h1>
+      <p class="auth-note">Update your details, change your password, or review orders placed while signed in.</p>
+      <p id="account-profile-error" class="auth-error" role="alert" hidden></p>
+      <p id="account-profile-ok" class="auth-note" hidden></p>
+      <form id="account-profile-form" class="account-profile">
+        <label>Full name <input name="full_name" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Phone <input name="phone" required></label>
+        <button class="button" type="submit">Save profile</button>
+      </form>
+      <h2>Change password</h2>
+      <p id="account-password-error" class="auth-error" role="alert" hidden></p>
+      <p id="account-password-ok" class="auth-note" hidden></p>
+      <form id="account-password-form" class="account-profile">
+        <label>Current password <input name="current_password" type="password" required autocomplete="current-password"></label>
+        <label>New password <input name="new_password" type="password" required minlength="7" autocomplete="new-password"></label>
+        <button class="button" type="submit">Update password</button>
+      </form>
+      <h2>Your orders</h2>
+      <div id="my-orders"></div>
+      <button class="button button-ghost" type="button" id="sign-out">Sign out</button>
+      <a class="auth-back" href="/shop">Back to the shop</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

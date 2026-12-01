@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}JoeThuku{% endblock %}</title>
+  <meta name="description" content="Quality ex-UK goods, tested and delivered at affordable prices. Online and at Kamangu–Gikambura Road, next to Shell Texco, Kenya.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,560&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/site.css?v=avatar1">
+</head>
+<body data-page="{{ request.url.path }}">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-badge" aria-hidden="true">JT</span>
+      <span class="brand-text">
+        <span class="brand-mark">JoeThuku</span>
+        <span class="brand-sub">Ex-UK goods</span>
+      </span>
+    </a>
+    <nav class="nav" id="site-nav">
+      <a href="/">Home</a>
+      <a href="/shop">Shop</a>
+      <a href="/track">Track</a>
+      <a href="/wishlist">Wishlist <span id="wish-count">0</span></a>
+      <a class="nav-account" href="/login">Sign in</a>
+      <form class="header-search" action="/shop" method="get">
+        <input type="search" name="q" placeholder="Search goods" aria-label="Search the shop">
+      </form>
+    </nav>
+    <div class="header-tools">
+      <a class="account-link" href="/login">Sign in</a>
+      <a class="cart-link" href="/cart">Cart <span id="cart-count">0</span></a>
+      <a class="button header-cta" href="/shop">Shop now</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+  <main id="content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <a class="brand footer-brand" href="/">
+          <span class="brand-badge" aria-hidden="true">JT</span>
+          <span class="brand-text">
+            <span class="brand-mark">JoeThuku</span>
+            <span class="brand-sub">Ex-UK goods</span>
+          </span>
+        </a>
+        <p>Quality ex-UK goods, tested and delivered at affordable prices — available online and at the shop.</p>
+        <p class="footer-address">Kamangu–Gikambura Road, next to Shell Texco, Gikambura, Kikuyu, Kenya. Collection is free.</p>
+        <a class="footer-phone" href="tel:+254791279635">0791 279 635</a>
+        <a class="footer-wa" href="https://wa.me/254791279635" target="_blank" rel="noopener">WhatsApp the shop</a>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong>Shop</strong>
+          <a href="/shop">All products</a>
+          <a href="/shop?availability=local">In the shop</a>
+          <a href="/cart">Cart</a>
+          <a href="/track">Track an order</a>
+        </div>
+        <div>
+          <strong>Policies</strong>
+          <a href="/returns">Returns</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/account">Account</a>
+        </div>
+      </div>
+      <div class="footer-map">
+        <strong>The shop</strong>
+        <iframe
+          title="Map of JoeThuku next to Shell on Kamangu–Gikambura Road, Gikambura"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=36.6009%2C-1.2726%2C36.6189%2C-1.2626&amp;layer=mapnik&amp;marker=-1.2676229%2C36.6098685"
+        ></iframe>
+        <a href="https://www.openstreetmap.org/?mlat=-1.2676229&amp;mlon=36.6098685#map=17/-1.2676229/36.6098685" target="_blank" rel="noopener">Open the map</a>
+      </div>
+    </div>
+    <p class="footer-base">JoeThuku · Kamangu–Gikambura Road, next to Shell Texco</p>
+  </footer>
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/js/store.js?v=avatar1"></script>
+</body>
+</html>

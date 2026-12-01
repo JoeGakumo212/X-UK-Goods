@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}JoeThuku · Ex-UK goods in Kamangu{% endblock %}
+{% block content %}
+<section class="retail-hero">
+  <img class="retail-hero-photo" src="/static/hero.jpg" alt="">
+  <div class="retail-hero-shade"></div>
+  <div class="retail-hero-copy">
+    <p class="kicker">Ex-UK goods · sold in Kenya</p>
+    <h1>Quality ex-UK goods, <em>tested and ready in Kenya.</em></h1>
+    <p>Tested, photographed, and priced to be affordable — online, or collect them at Kamangu–Gikambura Road, next to Shell Texco.</p>
+    <div class="hero-actions">
+      <a class="button" href="/shop">Shop now</a>
+      <a class="button button-collect" href="#visit">Collect at the shop</a>
+    </div>
+  </div>
+  <div class="hero-float">
+    {% for product in spotlight %}
+    <a class="float-card" href="/product/{{ product.slug }}">
+      <img src="{{ product.image }}" alt="{{ product.name }}">
+      <span>
+        <strong>{{ product.name }}</strong>
+        <em>{{ product.price_kes | kes }}</em>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="feature-row" aria-label="Why shop here">
+  <article>
+    <span class="feature-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M9 12.5l2 2 4-4.5"/><circle cx="12" cy="12" r="8"/></svg>
+    </span>
+    <div>
+      <strong>Tested ex-UK goods</strong>
+      <p>Real photos, a test note, and the faults written down.</p>
+    </div>
+  </article>
+  <article>
+    <span class="feature-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 8h11l3 4v5H4z"/><circle cx="7.5" cy="17.5" r="1.4"/><circle cx="15.5" cy="17.5" r="1.4"/></svg>
+    </span>
+    <div>
+      <strong>Delivery or collection</strong>
+      <p>Collect next to Shell Texco, or we deliver in Kenya.</p>
+    </div>
+  </article>
+  <article>
+    <span class="feature-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M9 4h6M9 20h6"/></svg>
+    </span>
+    <div>
+      <strong>Condition clearly marked</strong>
+      <p>New, used, refurbished, or damaged — on every item.</p>
+    </div>
+  </article>
+  <article>
+    <span class="feature-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 18h4"/></svg>
+    </span>
+    <div>
+      <strong>Pay with M-Pesa</strong>
+      <p>We confirm the payment before the goods leave.</p>
+    </div>
+  </article>
+</section>
+
+<section class="arrivals" aria-labelledby="new-arrivals-title">
+  <div class="section-head arrivals-head">
+    <h2 id="new-arrivals-title">New arrivals</h2>
+    <a href="/shop">View all products</a>
+  </div>
+  <div class="arrivals-window">
+    <div class="arrivals-track">
+      {% for copy in [0, 1] %}
+      <div class="arrivals-set" {% if copy %}aria-hidden="true"{% endif %}>
+        {% for product in arrivals %}
+          {% include "_card.html" %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section home-block">
+  <div class="section-head">
+    <h2>Shop by category</h2>
+    <a href="/shop">View all products</a>
+  </div>
+  <div class="cat-row">
+    {% for category in categories %}
+    <a class="cat-card" href="/shop?category={{ category.slug }}">
+      <img src="{{ category_covers[category.id] }}" alt="">
+      <span>{{ category.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section home-block">
+  <div class="section-head">
+    <h2>In the shop this week</h2>
+    <a href="/shop">View all products</a>
+  </div>
+  <div class="product-grid">
+    {% for product in featured %}
+      {% include "_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <p class="kicker kicker-dark">The shop</p>
+    <h2>Kamangu–Gikambura Road, next to Shell Texco.</h2>
+    <p>Come and check the piece yourself. If it is marked in the shop, you can collect it the same day. Delivery is priced before you place the order.</p>
+    <a class="button" href="/shop?availability=local">See what is in the shop</a>
+  </div>
+  <ul class="visit-fees">
+    {% for key, pair in zones.items() %}
+    <li><span>{{ pair[0] }}</span><strong>{% if pair[1] == 0 %}Free{% else %}{{ pair[1] | kes }}{% endif %}</strong></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

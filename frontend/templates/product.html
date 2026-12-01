@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} · JoeThuku{% endblock %}
+{% block content %}
+<article class="product-detail">
+  <div class="product-photo">
+    <img src="{{ product.image }}" alt="Photograph of {{ product.name }}">
+  </div>
+  <div>
+    <p class="eyebrow">{{ product.brand }} · {{ category.name if category else "Shop" }}</p>
+    <h1>{{ product.name }}</h1>
+    <p class="lede">{{ product.summary }}</p>
+    <p class="price price-large">{{ product.price_kes | kes }}</p>
+    <dl class="facts">
+      <div><dt>Condition</dt><dd><span class="pill pill-{{ product.condition }}">{{ condition_labels[product.condition] }}</span></dd></div>
+      <div><dt>Country of origin</dt><dd>{{ product.country_of_origin }}</dd></div>
+      <div><dt>Location</dt><dd>{{ availability_labels[product.availability] }}</dd></div>
+      <div><dt>Available</dt><dd class="stock-line {% if product.stock == 0 and product.availability != 'on_order' %}stock-out{% elif product.availability == 'on_order' and product.stock == 0 %}stock-order{% elif product.stock <= 2 %}stock-low{% else %}stock-ok{% endif %}">{% include "_stock.html" %}</dd></div>
+      <div><dt>Warranty</dt><dd>{{ product.warranty }}</dd></div>
+      <div><dt>Returns</dt><dd>{{ product.returns_note }}</dd></div>
+      <div><dt>Accessories</dt><dd>{{ product.accessories }}</dd></div>
+      <div><dt>Known defects</dt><dd>{{ product.known_defects }}</dd></div>
+      <div><dt>Test status</dt><dd>{{ product.test_status }}</dd></div>
+    </dl>
+    <p>{{ product.description }}</p>
+    <div class="buy-row">
+      {% if product.stock == 0 and product.availability != "on_order" %}
+      <p class="stock-line stock-out">Sold out</p>
+      {% else %}
+      <label>Qty
+        <input id="qty" type="number" min="1" max="10" value="1">
+      </label>
+      <button class="button" type="button" data-add-cart data-slug="{{ product.slug }}" data-qty-input="qty">Add to cart</button>
+      {% endif %}
+      <button class="button button-ghost" type="button" data-wish data-slug="{{ product.slug }}">Save</button>
+    </div>
+  </div>
+</article>
+{% if related %}
+<section class="section">
+  <h2>More {{ category.name if category else "from the shop" }}</h2>
+  <div class="product-grid">
+    {% for product in related %}
+      {% include "_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

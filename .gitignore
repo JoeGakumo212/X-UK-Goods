@@ -1,0 +1,8 @@
+.venv/
+backend/.venv/
+backend/.env
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/static/avatars/*
+!frontend/static/avatars/.gitkeep

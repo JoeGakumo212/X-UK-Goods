@@ -1,0 +1,1 @@
+{% if product.availability == "on_order" and product.stock == 0 %}On order{% elif product.stock == 0 %}Sold out{% elif product.stock <= 2 %}Only {{ product.stock }} left{% elif product.availability == "on_order" %}{{ product.stock }} available to order{% else %}{{ product.stock }} in the shop{% endif %}

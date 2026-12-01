@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Cart · JoeThuku{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <h1>Cart</h1>
+  <div id="cart-lines"></div>
+  <p id="cart-empty" class="empty" hidden>Your cart is empty. <a href="/shop">Browse the shop</a>.</p>
+  <div id="cart-total" class="total-bar" hidden>
+    <p>Subtotal <strong id="cart-subtotal"></strong></p>
+    <a class="button" href="/checkout">Checkout</a>
+  </div>
+</section>
+{% endblock %}

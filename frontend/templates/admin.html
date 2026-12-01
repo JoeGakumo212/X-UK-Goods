@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+{% block title %}Shop desk · JoeThuku{% endblock %}
+{% block content %}
+<section class="admin-gate" id="admin-gate">
+  <aside class="auth-photo">
+    <div class="auth-photo-copy">
+      <p class="kicker">JoeThuku</p>
+      <h2>Shop desk</h2>
+      <p>Orders, stock, and payments for the shop on Kamangu–Gikambura Road, next to Shell Texco.</p>
+    </div>
+  </aside>
+  <div class="auth-panel">
+    <form id="admin-login" class="auth-card">
+      <p class="eyebrow">Staff</p>
+      <h1>Sign in</h1>
+      <p class="auth-note">Sign in to read orders and stock. Saving a change is a separate step from opening this page.</p>
+      <p id="admin-login-error" class="auth-error" role="alert" hidden></p>
+      <label>Username or email
+        <input name="email" type="text" required autocomplete="username" placeholder="joe">
+      </label>
+      <label>Password
+        <span class="password-field">
+          <input name="password" type="password" required autocomplete="current-password" placeholder="Password">
+          <button class="password-toggle" type="button" data-password-toggle>Show</button>
+        </span>
+      </label>
+      <button class="button" type="submit">Sign in</button>
+      <a class="auth-back" href="/">Back to the shop</a>
+    </form>
+  </div>
+</section>
+<section class="desk" id="admin-app" hidden>
+  <aside class="desk-nav" aria-label="Shop desk">
+    <p class="desk-brand">JoeThuku desk</p>
+    <button type="button" data-desk="overview" class="is-current">Overview</button>
+    <button type="button" data-desk="orders">Orders</button>
+    <button type="button" data-desk="products">Products</button>
+    <button type="button" data-desk="customers">Customers</button>
+    <button type="button" data-desk="staff" hidden>Staff</button>
+    <button type="button" data-desk="bulk" hidden>Bulk upload</button>
+    <button type="button" data-desk="agent" hidden>Agent</button>
+    <button type="button" data-desk="profile">Profile</button>
+    <button class="desk-out" type="button" id="admin-sign-out">Sign out</button>
+  </aside>
+  <div class="desk-main">
+    <p id="desk-error" class="auth-error" role="alert" hidden></p>
+    <section id="desk-overview">
+      <p class="eyebrow">Overview</p>
+      <h1>Today</h1>
+      <p class="auth-note">These figures are read when the page opens. Nothing here changes an order.</p>
+      <div id="admin-summary" class="summary-grid"></div>
+      <div class="desk-visual">
+        <section class="desk-panel">
+          <h2>Recent sales</h2>
+          <p class="desk-key"><span><i class="paid"></i>Paid</span><span><i class="wait"></i>Awaiting</span></p>
+          <div id="admin-chart"></div>
+        </section>
+        <section class="desk-panel">
+          <h2>Latest orders</h2>
+          <ul id="admin-latest" class="desk-latest"></ul>
+        </section>
+      </div>
+    </section>
+    <section id="desk-orders" hidden>
+      <p class="eyebrow">Orders</p>
+      <h1>Orders</h1>
+      <p class="auth-note">Status and payment save with an update. Opening the list does not mark anything paid.</p>
+      <div id="orders-empty" class="empty-panel" hidden>
+        <h2>No orders yet</h2>
+        <p>New checkouts will show up in this list.</p>
+      </div>
+      <div class="table-wrap"><table id="admin-orders"></table></div>
+    </section>
+    <section id="desk-products" hidden>
+      <p class="eyebrow">Products</p>
+      <h1>Products</h1>
+      <div id="products-empty" class="empty-panel" hidden>
+        <h2>No products yet</h2>
+        <p>Add the first piece with the form below.</p>
+      </div>
+      <div class="table-wrap"><table id="admin-products"></table></div>
+      <h2 id="product-form-title">Add a product</h2>
+      <p id="product-form-error" class="auth-error" role="alert" hidden></p>
+      <form id="product-form" class="admin-form">
+        <input type="hidden" name="original_slug">
+        <label>Name <input name="name" required placeholder="Bosch combi drill"></label>
+        <label>Link <input name="slug" required placeholder="bosch-drill"></label>
+        <label>Brand <input name="brand" required placeholder="Bosch"></label>
+        <label>Category
+          <select name="category_slug">
+            {% for category in admin_categories %}
+            <option value="{{ category.slug }}">{{ category.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Price KES <input name="price_kes" type="number" min="1" required placeholder="8500"></label>
+        <label>Condition
+          <select name="condition">
+            <option value="new">New</option>
+            <option value="used">Used</option>
+            <option value="refurbished">Refurbished</option>
+            <option value="damaged">Damaged</option>
+          </select>
+        </label>
+        <label>Location
+          <select name="availability">
+            <option value="local">In the shop</option>
+            <option value="on_order">On order</option>
+          </select>
+        </label>
+        <label>Stock <input name="stock" type="number" min="0" value="1" required placeholder="1"></label>
+        <label>Summary <input name="summary" required placeholder="One line a customer will see"></label>
+        <label>Description <textarea name="description" required placeholder="What was tested"></textarea></label>
+        <label>Warranty <input name="warranty" placeholder="7-day functional check"></label>
+        <label>Returns <input name="returns_note" placeholder="Bring it back if the test note was wrong"></label>
+        <label>Accessories <input name="accessories" placeholder="Charger, case"></label>
+        <label>Known defects <input name="known_defects" placeholder="None"></label>
+        <label>Test status <input name="test_status" placeholder="Tested in the shop"></label>
+        <label>Image path <input name="image" placeholder="/static/products/name.jpg"></label>
+        <label class="check"><input type="checkbox" name="featured"> Feature on the home page</label>
+        <button class="button" type="submit">Save product</button>
+      </form>
+    </section>
+    <section id="desk-customers" hidden>
+      <p class="eyebrow">Customers</p>
+      <h1>Customers</h1>
+      <p class="auth-note">Read only. Guest checkouts are listed beside registered accounts.</p>
+      <div id="customers-empty" class="empty-panel" hidden>
+        <h2>No customers yet</h2>
+        <p>Accounts and guest orders will appear here.</p>
+      </div>
+      <div class="table-wrap"><table id="admin-customers"></table></div>
+    </section>
+    <section id="desk-bulk" hidden>
+      <p class="eyebrow">Catalogue</p>
+      <h1>Bulk upload</h1>
+      <p class="auth-note">Excel .xlsx only, up to 500 rows. The file is read as cells. Macros are not run.</p>
+      <div class="import-card">
+        <p id="import-error" class="auth-error" role="alert" hidden></p>
+        <div id="import-result"></div>
+        <form id="import-form" class="import-form">
+          <button type="button" class="tiny" id="template-download">Download the example</button>
+          <label>Spreadsheet
+            <input name="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+          </label>
+          <button class="button" type="submit">Upload products</button>
+        </form>
+      </div>
+    </section>
+    <section id="desk-agent" hidden>
+      <p class="eyebrow">Assistant</p>
+      <h1>Shop agent</h1>
+      <p class="auth-note">Upload a product photo for a briefing, or ask to change stock. Drafts stay off the website until you publish them.</p>
+      <p id="agent-status" class="auth-note"></p>
+      <p id="agent-error" class="auth-error" role="alert" hidden></p>
+      <div class="agent-shell">
+        <div id="agent-messages" class="agent-messages" aria-live="polite"></div>
+        <form id="agent-form" class="agent-form">
+          <label class="agent-photo">Photo
+            <input name="image" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <label class="agent-prompt">Message
+            <textarea name="message" rows="3" placeholder="e.g. Brief this photo, or: Bosch drill sold one"></textarea>
+          </label>
+          <div class="agent-actions">
+            <button class="button" type="submit">Send</button>
+            <button class="tiny" type="button" id="agent-clear">Clear chat</button>
+          </div>
+          <p id="agent-preview-wrap" class="agent-preview" hidden>
+            <img id="agent-preview" alt="Selected product photo">
+          </p>
+        </form>
+      </div>
+    </section>
+    <section id="desk-profile" hidden>
+      <div class="settings-page">
+        <header class="settings-top">
+          <div class="settings-who">
+            <div class="avatar-wrap">
+              <span class="profile-avatar" id="profile-avatar" aria-hidden="true">JT</span>
+              <img id="profile-avatar-img" class="profile-avatar-img" alt="" hidden>
+            </div>
+            <div class="settings-who-copy">
+              <p class="settings-kicker">Staff account</p>
+              <h1 id="profile-hello">Profile</h1>
+              <p class="profile-meta">
+                <span id="profile-role">Admin</span>
+                <span id="profile-login">joe@joethuku.ke</span>
+              </p>
+              <div class="avatar-actions">
+                <label class="tiny avatar-upload">
+                  Upload photo
+                  <input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                </label>
+                <button class="tiny avatar-remove" type="button" id="avatar-remove" hidden>Remove</button>
+              </div>
+              <p id="avatar-error" class="auth-error" role="alert" hidden></p>
+              <p class="field-help">JPG, PNG or WebP · up to 2 MB</p>
+            </div>
+          </div>
+        </header>
+
+        <article class="settings-panel">
+          <div class="settings-panel-head">
+            <div>
+              <h2>Personal details</h2>
+              <p>How you appear on the shop desk.</p>
+            </div>
+          </div>
+          <p id="profile-error" class="auth-error" role="alert" hidden></p>
+          <p id="profile-ok" class="profile-success" role="status" hidden></p>
+          <form id="profile-form" class="settings-form">
+            <div class="settings-field">
+              <label for="profile-full-name">Full name</label>
+              <input id="profile-full-name" name="full_name" required placeholder="Joe Thuku" autocomplete="name">
+            </div>
+            <div class="settings-field">
+              <label for="profile-email">Username</label>
+              <input id="profile-email" name="email" required placeholder="joe" autocomplete="username">
+              <p class="field-help">Sign in with <code>joe</code> or <code>joe@joethuku.ke</code></p>
+            </div>
+            <div class="settings-field">
+              <label for="profile-phone">Mobile</label>
+              <input id="profile-phone" name="phone" required placeholder="0791 279 635" autocomplete="tel">
+            </div>
+            <div class="settings-footer">
+              <button class="button profile-save" type="submit">Save profile</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="settings-panel">
+          <div class="settings-panel-head">
+            <div>
+              <h2>Password</h2>
+              <p>Choose a strong password of at least 7 characters.</p>
+            </div>
+          </div>
+          <p id="password-error" class="auth-error" role="alert" hidden></p>
+          <p id="password-ok" class="profile-success" role="status" hidden></p>
+          <form id="password-form" class="settings-form">
+            <div class="settings-field">
+              <label for="profile-current-password">Current password</label>
+              <span class="password-field">
+                <input id="profile-current-password" name="current_password" type="password" required autocomplete="current-password">
+                <button class="password-toggle" type="button" data-password-toggle>Show</button>
+              </span>
+            </div>
+            <div class="settings-field">
+              <label for="profile-new-password">New password</label>
+              <span class="password-field">
+                <input id="profile-new-password" name="new_password" type="password" required minlength="7" autocomplete="new-password">
+                <button class="password-toggle" type="button" data-password-toggle>Show</button>
+              </span>
+            </div>
+            <div class="settings-field">
+              <label for="profile-confirm-password">Confirm password</label>
+              <span class="password-field">
+                <input id="profile-confirm-password" name="confirm_password" type="password" required minlength="7" autocomplete="new-password">
+                <button class="password-toggle" type="button" data-password-toggle>Show</button>
+              </span>
+            </div>
+            <div class="settings-footer">
+              <button class="button profile-save" type="submit">Update password</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+    <section id="desk-staff" hidden>
+      <p class="eyebrow">Staff</p>
+      <h1>Staff</h1>
+      <p class="auth-note">Only an admin can add a cashier, a manager, or another admin.</p>
+      <div id="staff-empty" class="empty-panel" hidden>
+        <h2>No staff yet</h2>
+        <p>Add a cashier or a manager with the form below.</p>
+      </div>
+      <div class="table-wrap"><table id="admin-staff"></table></div>
+      <h2>Add a staff member</h2>
+      <p id="staff-form-error" class="auth-error" role="alert" hidden></p>
+      <form id="staff-form" class="admin-form">
+        <label>Full name <input name="full_name" required placeholder="Asha Wanjiku"></label>
+        <label>Email <input name="email" type="email" required placeholder="name@joethuku.ke" autocomplete="off"></label>
+        <label>Phone <input name="phone" required placeholder="0791 279 635"></label>
+        <label>Role
+          <select name="role" aria-label="Role">
+            <option value="cashier">Cashier</option>
+            <option value="manager">Manager</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <label>Password <input name="password" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password"></label>
+        <button class="button" type="submit">Save staff member</button>
+      </form>
+    </section>
+  </div>
+</section>
+{% endblock %}

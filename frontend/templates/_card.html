@@ -1,0 +1,21 @@
+<article class="card">
+  <a class="card-photo" href="/product/{{ product.slug }}">
+    <img src="{{ product.image }}" alt="{{ product.name }}">
+    <span class="pill pill-{{ product.condition }}">{{ condition_labels[product.condition] }}</span>
+    <span class="card-view">View details</span>
+  </a>
+  <div class="card-body">
+    <p class="eyebrow">{{ product.brand }} · United Kingdom</p>
+    <h3><a href="/product/{{ product.slug }}">{{ product.name }}</a></h3>
+    {% if product.summary %}<p class="summary">{{ product.summary }}</p>{% endif %}
+    <p class="stock-line {% if product.stock == 0 and product.availability != 'on_order' %}stock-out{% elif product.availability == 'on_order' and product.stock == 0 %}stock-order{% elif product.stock <= 2 %}stock-low{% else %}stock-ok{% endif %}">{% include "_stock.html" %}</p>
+    <div class="card-row">
+      <strong class="price">{{ product.price_kes | kes }}</strong>
+      {% if product.stock == 0 and product.availability != "on_order" %}
+      <span class="sold-note">Sold out</span>
+      {% else %}
+      <button class="card-add" type="button" data-add-cart data-slug="{{ product.slug }}">Add to cart</button>
+      {% endif %}
+    </div>
+  </div>
+</article>

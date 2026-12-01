@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Wishlist · JoeThuku{% endblock %}
+{% block content %}
+<section class="section wish-page">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Saved</p>
+      <h1>Wishlist</h1>
+      <p>Kept on this phone or computer. It is not stored on your account.</p>
+    </div>
+  </div>
+  <div id="wish-empty" class="empty-panel" hidden>
+    <h2>Nothing saved yet</h2>
+    <p>Save a piece while you browse, then come back to it here.</p>
+    <a class="button" href="/shop">Browse the shop</a>
+  </div>
+  <div id="wish-lines" class="product-grid"></div>
+  <nav id="wish-pager" class="pager" aria-label="Wishlist pages" hidden></nav>
+</section>
+{% endblock %}

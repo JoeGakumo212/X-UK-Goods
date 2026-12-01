@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Track an order · JoeThuku{% endblock %}
+{% block content %}
+<section class="section track-page">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Orders</p>
+      <h1>Track an order</h1>
+      <p>Use the order number and the phone from checkout. Guest orders are included.</p>
+    </div>
+  </div>
+  <div class="track-layout">
+    <form id="track-form" class="track-card">
+      <h2>Look up</h2>
+      <label>Order number
+        <input name="number" required placeholder="JT-123456" autocomplete="off">
+      </label>
+      <label>Phone
+        <input name="phone" required placeholder="0712 345 678" inputmode="tel" autocomplete="tel">
+      </label>
+      <button class="button" type="submit">Look up the order</button>
+    </form>
+    <div id="track-result" class="track-card track-idle">
+      <p class="eyebrow">Result</p>
+      <h2>Nothing looked up yet</h2>
+      <p>Enter the order number from your receipt. If the phone does not match, the message stays on this card.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
