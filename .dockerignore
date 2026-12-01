@@ -1,0 +1,10 @@
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+backend/.venv
+backend/.env
+frontend/node_modules
+frontend/package-lock.json
+*.md

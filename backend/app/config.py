@@ -11,7 +11,7 @@ load_dotenv(ROOT / ".env")
 def _required(name: str) -> str:
     value = os.environ.get(name, "").strip()
     if not value:
-        raise RuntimeError(f"{name} is required in backend/.env")
+        raise RuntimeError(f"{name} is required (set it in backend/.env or as a host secret)")
     return value
 
 
